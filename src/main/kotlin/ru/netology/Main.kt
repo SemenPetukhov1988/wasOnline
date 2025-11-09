@@ -28,11 +28,10 @@ fun agoToText(name: String, second: Int) {
 
     }
 fun pluralMinutes (minutes : Int ) : String {
-    return when (minutes) {
-        1, 21, 31, 41, 51 ->  "минуту"
-        2,3,4, 22, 32, 42, 52 ->  "минуты"
-        5,in 6..9, 25, 35, 45, 55 -> "минут"
-        11, 12, 13, 14 ->  "минут"
+    return when  {
+        minutes in 11..14 -> "минут"
+        minutes % 10 ==1 -> "минуту"
+        minutes % 10 in 2..4 -> "минуты"
         else -> "минут"
     }
 }
